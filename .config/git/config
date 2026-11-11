@@ -20,15 +20,7 @@
 [branch]
     sort = "-committerdate"
 
-[color]
-	diff = auto
-	status = auto
-	branch = auto
-	ui = true
-
 [core]
-	excludesfile = ~/.gitignore_global
-	attributesfile = ~/.gitattributes
 	editor = vim
 	autocrlf = input
 	trustctime = false
@@ -36,16 +28,22 @@
 	pager = delta --dark
 	ignorecase = false
 
+[merge]
+	conflictStyle = zdiff3
+
+[rerere]
+	enabled = true
+
+[delta]
+	navigate = true
+
 [help]
 	autocorrect = 1
 
-[filter "hawser"]
-	clean = git hawser clean %f
-	smudge = git hawser smudge %f
-	required = true
-
 [diff]
 	tool = vimdiff
+	algorithm = histogram
+	colorMoved = default
 	compactionHeuristic = true
 	indentHeuristic = true
 
@@ -60,9 +58,6 @@
 
 [credential]
 	helper = osxkeychain
-
-[color]
-	ui = always
 
 [color "diff"]
 	meta = yellow bold
@@ -108,13 +103,9 @@
 
 [url "ssh://git@gitlab.com/"]
 	insteadOf = https://gitlab.com/
-[url "git@gitlab.com/"]
-	insteadOf = https://gitlab.com/
 
 [url "ssh://git@bitbucket.org/"]
   insteadOf = https://bitbucket.org/
-[url "git@bitbucket.org/"]
-	insteadOf = https://bitbucket.org/
 
 [filter "lfs"]
 	clean = git-lfs clean -- %f

@@ -1,15 +1,16 @@
 # Global variables
 # --------------------------------------
-export path=(
+export GOPATH="$HOME/go"
+export GOBIN=$HOME/go/bin
+
+typeset -U path
+path=(
   "$HOME/bin"
-  "$PATH:$(go env GOPATH)/bin"
-  "/opt/homebrew/bin"
-  "/usr/local/bin"
-  "/usr/local/sbin"
-  "/bin"
-  "/usr/bin"
-  "/usr/sbin"
-  "/sbin"
+  "$GOPATH/bin"
+  /opt/homebrew/bin
+  /usr/local/bin
+  /usr/local/sbin
+  $path
 )
 
 export KUBECONFIG="$HOME/.kube/config"
@@ -33,13 +34,8 @@ export GIT_EDITOR='vim'
 export BROWSER='open'
 export LESS="-+e -+f -R -+c -X -M -S -r"
 
+# Ripgrep
+export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
+
 # Locales
 export LANG="en_US.UTF-8"
-export LC_ALL=$LANG
-
-# Ripgrep
-export RIPGREP_CONFIG_PATH=$HOME/.ripgreprc
-
-# Go
-export GOPATH="$HOME/go"
-export GOBIN=$HOME/go/bin

@@ -32,9 +32,7 @@
   "context_servers": {
     "mcp-server-context7": {
       "enabled": true,
-      "settings": {
-        "context7_api_key": "ctx7sk-4087a43b-470d-41ee-ba44-b93049dd5215",
-      },
+      "settings": {},
     },
     "mastra-docs": {
       "enabled": false,
