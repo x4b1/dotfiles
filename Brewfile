@@ -10,10 +10,12 @@ tap "samwho/spacer"
 tap "steipete/tap", trusted: { casks: ["codexbar"] }
 tap "tw93/tap"
 tap "valkyrie00/bbrew"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
+# Simple, modern, secure file encryption
+brew "age"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # New way of working with Protocol Buffers
@@ -48,6 +50,8 @@ brew "gh"
 brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Render markdown on the CLI
+brew "glow"
 # GNU implementation of the famous stream editor
 brew "gnu-sed"
 # GNU Privacy Guard (OpenPGP)
@@ -88,6 +92,10 @@ brew "lsd"
 brew "make"
 # Mac App Store command-line interface
 brew "mas"
+# Deep clean and optimize your Mac
+brew "mole"
+# Command-line interface for New Relic
+brew "newrelic-cli"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
 # General-purpose scripting language
@@ -130,37 +138,25 @@ brew "zplug"
 cask "1password"
 # Application uninstaller
 cask "appcleaner"
-# Chromium based browser
-cask "arc"
 # Open source IDE for exploring and testing APIs
 cask "bruno"
-# E-books management software
-cask "calibre"
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
 # Anthropic's official Claude AI desktop app
 cask "claude"
-# Voice and text chat software
-cask "discord"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
 cask "font-sauce-code-pro-nerd-font"
-# Update maps and software, sync with Garmin Connect and register your device
-cask "garmin-express"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Open Source Multimedia Framework
 cask "gstreamer-runtime"
-# HTTP and GraphQL Client
-cask "insomnia"
 # Open-source screen recorder built with web technology
 cask "kap"
 # Optimise your webcam, headset, and Logi Dock for video meetings
 cask "logitune"
-# App to write, plan, collaborate, and get organised
-cask "notion"
 # Calendar for professionals and teams
 cask "notion-calendar"
 # Knowledge base that works on top of a local folder of plain text Markdown files
@@ -177,25 +173,22 @@ cask "slack"
 cask "spotify"
 # Native GUI tool for relational databases
 cask "tableplus"
+# Web browser
+cask "thebrowsercompany-dia"
 # Free and open-source OpenVPN client
 cask "tunnelblick"
 # Open-source code editor
 cask "visual-studio-code"
-# Rust-based terminal
-cask "warp"
 # Native desktop client for WhatsApp
 cask "whatsapp"
 # Multiplayer code editor
 cask "zed"
-mas "GarageBand", id: 682658836
-mas "iMovie", id: 408981434
 mas "Keynote", id: 409183694
 mas "Kindle", id: 302584613
 mas "Magnet", id: 441258766
 mas "Numbers", id: 409203825
 mas "Pages", id: 409201541
 mas "TestFlight", id: 899247664
-mas "The Unarchiver", id: 425424353
 mas "Xcode", id: 497799835
 vscode "42crunch.vscode-openapi"
 vscode "a-h.templ"
@@ -274,5 +267,3 @@ go "google.golang.org/protobuf/cmd/protoc-gen-go"
 go "google.golang.org/grpc/cmd/protoc-gen-go-grpc"
 go "github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway"
 go "github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2"
-npm "jiti"
-npm "pnpm"

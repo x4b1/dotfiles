@@ -20,6 +20,10 @@ alias k='kill -9'
 alias c.='(code $PWD &>/dev/null &)'
 alias o.='open .'
 
+# Git
+alias g='git'
+alias gb='git branch -v'
+
 # Github
 alias ghw="gh browse"
 

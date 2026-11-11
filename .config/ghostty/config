@@ -11,6 +11,7 @@ adjust-cursor-thickness = 150%
 theme = Catppuccin Macchiato
 
 macos-window-shadow = false
+macos-titlebar-style= tabs
 quit-after-last-window-closed = true
 
 mouse-hide-while-typing = true
