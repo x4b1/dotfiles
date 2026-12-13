@@ -187,8 +187,12 @@ cask "notion-calendar"
 cask "obsidian"
 # Verify system files structure, run miscellaneous maintenance and more
 cask "onyx"
+# HTTP debugging proxy
+cask "proxyman"
 # Control your tools with a few keystrokes
 cask "raycast"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
 # Screenshot measurement and annotation tool
 cask "shottr"
 # Team communication and collaboration software
