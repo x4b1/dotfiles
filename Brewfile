@@ -95,13 +95,13 @@ brew "openssl@3"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
 # Object-relational database system
-brew "postgresql@17", restart_service: :changed, link: true
+brew "postgresql@17", link: true
 # Framework for managing multi-language pre-commit hooks
 brew "pre-commit"
 # Protocol buffers (Google's data interchange format)
 brew "protobuf"
 # Persistent key-value database, with built-in net interface
-brew "redis", restart_service: :changed
+brew "redis"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # CLI proxy to minimize LLM token consumption
