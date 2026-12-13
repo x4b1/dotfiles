@@ -34,30 +34,22 @@
 [rerere]
 	enabled = true
 
+[interactive]
+	diffFilter = delta --color-only
+
 [delta]
 	navigate = true
 
 [help]
-	autocorrect = 1
+	autocorrect = prompt
 
 [diff]
 	tool = vimdiff
 	algorithm = histogram
 	colorMoved = default
-	compactionHeuristic = true
-	indentHeuristic = true
 
 [difftool]
 	prompt = false
-
-[diff "json"]
-	textconv = python -m json.tool
-
-[diff "word"]
-	textconv = docx2txt
-
-[credential]
-	helper = osxkeychain
 
 [color "diff"]
 	meta = yellow bold
@@ -66,12 +58,6 @@
 	old = red bold
 	new = green bold
 	whitespace = red reverse
-
-[color "diff-highlight"]
-	oldNormal = red bold
-	oldHighlight = "red bold 52"
-	newNormal = "green bold"
-	newHighlight = "green bold 22"
 
 [color "branch"]
 	current = yellow reverse
@@ -106,12 +92,6 @@
 [url "ssh://git@bitbucket.org/"]
 	insteadOf = https://bitbucket.org/
 {{ end }}
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
-
 [user]
 	name = "Xabier Martinez"
 	email = "xmartinez1702@gmail.com"

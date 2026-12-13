@@ -30,7 +30,7 @@ export DELTA_PAGER='less -R'
 export EDITOR='vim'
 export GIT_EDITOR='vim'
 export BROWSER='open'
-export LESS="-+e -+f -R -+c -X -M -S -r"
+export LESS="-+e -+f -R -+c -X -M -S"
 
 # Ripgrep
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"

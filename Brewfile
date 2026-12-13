@@ -1,15 +1,7 @@
-tap "ariga/tap"
-tap "auth0/auth0-cli"
-tap "bufbuild/buf"
-tap "domt4/autoupdate", "https://github.com/DomT4/homebrew-autoupdate.git"
 tap "hashicorp/tap"
 tap "ikebastuz/wiper"
 tap "k1low/tap", "https://github.com/k1LoW/homebrew-tap"
 tap "libracoder/kiri"
-tap "oven-sh/bun"
-tap "samwho/spacer"
-tap "steipete/tap", trusted: { casks: ["codexbar"] }
-tap "tw93/tap"
 tap "valkyrie00/bbrew"
 # Simple, modern, secure file encryption
 brew "age"
@@ -43,8 +35,6 @@ brew "fastfetch"
 brew "ffmpeg"
 # Collection of GNU find, xargs, and locate
 brew "findutils"
-# Fast and simple Node.js version manager
-brew "fnm"
 # Terminal JSON viewer
 brew "fx"
 # Command-line fuzzy finder written in Go
@@ -77,8 +67,6 @@ brew "goreleaser"
 brew "grpcurl"
 # Kubernetes package manager
 brew "helm"
-# C/C++ and Java libraries for Unicode and globalization
-brew "icu4c@76"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Official CLI for the IPinfo IP Address API
@@ -105,28 +93,18 @@ brew "mas"
 brew "mole"
 # Command-line interface for New Relic
 brew "newrelic-cli"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@3"
 # General-purpose scripting language
 brew "php"
-# Execute binaries from Python packages in isolated environments
-brew "pipx"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
-# Fast, disk space efficient package manager
-brew "pnpm"
 # Object-relational database system
 brew "postgresql@17", restart_service: :changed, link: true
 # Framework for managing multi-language pre-commit hooks
 brew "pre-commit"
 # Protocol buffers (Google's data interchange format)
 brew "protobuf"
-# Easily download, build, install, upgrade, and uninstall Python packages
-brew "python-setuptools", link: false
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.13"
 # Persistent key-value database, with built-in net interface
 brew "redis", restart_service: :changed
 # Search tool like grep and The Silver Searcher
@@ -145,6 +123,8 @@ brew "starship"
 brew "stern"
 # Terraform version manager inspired by rbenv
 brew "tfenv"
+# Python package and tool manager
+brew "uv"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
 # Fish-like fast/unobtrusive autosuggestions for zsh
@@ -154,7 +134,6 @@ brew "zsh-syntax-highlighting"
 brew "hashicorp/tap/terraform-ls", trusted: true
 brew "ikebastuz/wiper/wiper", trusted: true
 brew "k1low/tap/tbls", trusted: true
-brew "oven-sh/bun/bun", trusted: true
 brew "valkyrie00/bbrew/bbrew", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
@@ -178,8 +157,6 @@ cask "font-sauce-code-pro-nerd-font"
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Open Source Multimedia Framework
-cask "gstreamer-runtime"
 # Open-source screen recorder built with web technology
 cask "kap"
 # Container runtime compatible with the Docker CLI, Compose and buildx
@@ -225,7 +202,6 @@ mas "TestFlight", id: 899247664
 mas "Xcode", id: 497799835
 go "github.com/air-verse/air"
 go "github.com/go-delve/delve/cmd/dlv"
-go "github.com/golangci/golangci-lint/v2/cmd/golangci-lint"
 go "github.com/pressly/goose/v3/cmd/goose"
 go "github.com/haya14busa/goplay/cmd/goplay"
 go "golang.org/x/tools/gopls"
@@ -244,7 +220,6 @@ vscode "adpyke.codesnap"
 vscode "adpyke.vscode-sql-formatter"
 vscode "anseki.vscode-color"
 vscode "anthropic.claude-code"
-vscode "arcticicestudio.nord-visual-studio-code"
 vscode "astro-build.astro-vscode"
 vscode "bierner.markdown-mermaid"
 vscode "biomejs.biome"
@@ -288,7 +263,6 @@ vscode "pomdtr.excalidraw-editor"
 vscode "quicktype.quicktype"
 vscode "redhat.vscode-xml"
 vscode "redhat.vscode-yaml"
-vscode "shardulm94.trailing-spaces"
 vscode "signageos.signageos-vscode-sops"
 vscode "sissel.shopify-liquid"
 vscode "tamasfe.even-better-toml"

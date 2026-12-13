@@ -88,3 +88,8 @@ disabled = true
 
 [gcloud]
 disabled = true
+
+# Production clusters in red
+[[kubernetes.contexts]]
+context_pattern = ".*prod.*"
+style = "bold red"

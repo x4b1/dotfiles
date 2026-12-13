@@ -34,11 +34,6 @@
       "enabled": true,
       "settings": {},
     },
-    "mastra-docs": {
-      "enabled": false,
-      "command": "npx",
-      "args": ["-y", "@mastra/mcp-docs-server"],
-    },
   },
   "vim_mode": false,
   "agent": {
@@ -46,6 +41,7 @@
     "dock": "right",
     "tool_permissions": {
       "default": "allow",
+      "tools": { "terminal": { "default": "confirm" } },
     },
     "default_model": {
       "provider": "copilot_chat",
@@ -171,7 +167,7 @@
     "protobuf-language-server": {
       "binary": {
         "path": "buf",
-        "arguments": ["beta", "lsp"],
+        "arguments": ["lsp", "serve"],
       },
     },
   },

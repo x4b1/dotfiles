@@ -12,6 +12,7 @@ source $ZDOTDIR/plugins/ohmyzsh-git/git.plugin.zsh
 source $ZDOTDIR/config/variables.zsh
 source $ZDOTDIR/config/aliases.zsh
 source $ZDOTDIR/config/bindings.zsh
+[[ -o zle ]] && source <(fzf --zsh) # after bindings: Ctrl-R, Ctrl-T, Alt-C
 source $ZDOTDIR/config/syntax-highlighting.zsh
 source $ZDOTDIR/config/suggestions.zsh
 
@@ -29,14 +30,6 @@ zmodload -a zsh/mapfile mapfile
 # Starship
 eval "$(starship init zsh)"
 
-eval "$(fnm env --use-on-cd --shell zsh)"
-
-# Output cool information
-# --------------------------------------
-# Only run fastfetch if not in an IDE terminal
-if [[ -z $VSCODE_INJECTION && $TERM_PROGRAM == (|ghostty|Apple_Terminal) ]]; then
-    fastfetch -c ~/.config/fastfetch/config.jsonc
-fi
 export PATH="/opt/homebrew/opt/libpq/bin:/opt/homebrew/opt/python/libexec/bin:$PATH"
 
 # bun completions

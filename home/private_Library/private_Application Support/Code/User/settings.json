@@ -80,10 +80,11 @@
     "explorer.fileNesting.enabled": true,
     "files.associations": {
         "*.tmpl": "helm",
-        "*.yml": "dockercompose",
+        "**/*compose*.yml": "dockercompose",
         "*.prompt": "markdown"
     },
     "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
     "git.autofetch": true,
     "git.confirmSync": false,
     "git.mergeEditor": true,
@@ -130,9 +131,6 @@
     "workbench.tree.indent": 14,
     "workbench.tree.renderIndentGuides": "always",
     "editor.detectIndentation": false,
-    "chat.tools.terminal.autoApprove": {
-        "pnpm": true
-    },
     "claudeCode.preferredLocation": "panel",
     "terminal.integrated.shellIntegration.environmentReporting": true,
     "chat.useAgentSkills": true,

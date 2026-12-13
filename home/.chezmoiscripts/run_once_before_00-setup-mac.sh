@@ -1,6 +1,10 @@
 #!/bin/bash
 set -e
 
+# Touch ID for sudo, in the file that survives macOS updates
+[ -f /etc/pam.d/sudo_local ] ||
+  sed 's/^#auth/auth/' /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local >/dev/null
+
 # Disable Power Nap
 sudo pmset -a powernap 0
 # Disable Wake for Network Access

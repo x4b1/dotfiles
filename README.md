@@ -40,6 +40,8 @@ This repo is public and app changes land in it, so read `git diff` before commit
 
 ## Manual steps
 
+Install [Vite+](https://viteplus.dev/guide/), which provides Node, npm, pnpm and bun.
+
 After `gh auth login`, install the GitHub CLI extensions: `gh extension install dlvhdr/gh-dash` and `gh extension install seachicken/gh-poi`.
 
 ## Secrets
