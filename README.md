@@ -5,30 +5,36 @@ macOS setup: zsh + starship, git, ghostty, zed, vscode, k9s, Homebrew. Managed w
 ## Install on a new machine
 
 ```sh
-brew install chezmoi   # or: sh -c "$(curl -fsLS get.chezmoi.io)"
-git clone ssh://git@github.com/x4b1/dotfiles.git ~/dotfiles
+xcode-select --install
+# install Homebrew from https://brew.sh, then:
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew install chezmoi
+git clone https://github.com/x4b1/dotfiles.git ~/dotfiles   # HTTPS: no SSH key yet
 chezmoi init --source ~/dotfiles --apply
 ```
 
-`apply` copies the configs into `$HOME`, runs the macOS defaults script once, and runs `brew bundle` plus the VS Code extension install whenever the `Brewfile` or `vscode-extensions.txt` change.
+`apply` writes the configs into `$HOME`, runs the macOS defaults script once, and runs `brew bundle` whenever the `Brewfile` changes.
+
+Then create `~/.ssh/id_ed25519` (`ssh-keygen -t ed25519`), add it to GitHub for authentication and signing, and run `chezmoi apply` again. That turns on commit signing and the HTTPS to SSH rewrite.
 
 ## Layout
 
-- `home/` is the chezmoi source (set by `.chezmoiroot`): `dot_config/` becomes `~/.config`, `dot_zshenv` becomes `~/.zshenv`, `private_Library/` becomes `~/Library`.
-- `home/.chezmoiscripts/` holds the run-once macOS defaults script and the package install script.
-- `Brewfile`, `vscode-extensions.txt` and `dump.sh` stay at the repo root, outside `home/`.
+- `home/` is the chezmoi source (set by `.chezmoiroot`): `dot_config/` becomes `~/.config`, `private_Library/` becomes `~/Library`.
+- `home/.chezmoiscripts/` holds the macOS defaults and package scripts.
+- `files/` holds the Zed and VS Code settings. Those apps rewrite them, so `$HOME` has symlinks to these files.
+- `Brewfile` lists formulae, casks, App Store apps and VS Code extensions.
 
 ## Daily use
 
 ```sh
-chezmoi diff                  # what would change in $HOME
-chezmoi apply                 # source -> $HOME
-chezmoi re-add               # $HOME -> source, after editing a config in place (Zed rewrites its own)
-chezmoi apply --exclude=scripts   # skip brew/defaults scripts
-./dump.sh                     # refresh Brewfile and vscode-extensions.txt
+chezmoi diff                        # what would change in $HOME
+chezmoi apply                       # source -> $HOME
+chezmoi re-add                      # $HOME -> source (skips templates such as the git config)
+chezmoi apply --exclude=scripts     # skip brew and defaults scripts
+brew bundle add --file Brewfile <name>   # record a package (--cask, --vscode)
 ```
 
-Files are copies, not symlinks: edit in `~/dotfiles` and `chezmoi apply`, or edit in place and `chezmoi re-add`.
+Everything else is a copy: edit in `~/dotfiles`, then `chezmoi apply`.
 
 ## Secrets
 

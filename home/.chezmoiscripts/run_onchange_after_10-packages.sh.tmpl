@@ -1,15 +1,12 @@
 #!/bin/bash
-# Re-runs when the Brewfile or the extension list changes.
+# Re-runs when the Brewfile changes.
 # Brewfile: {{ include (joinPath .chezmoi.workingTree "Brewfile") | sha256sum }}
-# Extensions: {{ include (joinPath .chezmoi.workingTree "vscode-extensions.txt") | sha256sum }}
 set -e
 
-command -v brew >/dev/null || bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+command -v brew >/dev/null || [ -x /opt/homebrew/bin/brew ] ||
+  bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
-brew bundle --file "{{ .chezmoi.workingTree }}/Brewfile"
-
-while IFS= read -r ext; do
-  code --install-extension "$ext"
-done < "{{ .chezmoi.workingTree }}/vscode-extensions.txt"
+brew bundle --no-upgrade --file "{{ .chezmoi.workingTree }}/Brewfile"
 
 mkdir -p "$HOME/code"

@@ -86,27 +86,26 @@
 [apply]
 	# Detect whitespace errors when applying a patch
 	whitespace = fix
-[commit]
-	gpgsign = true
-[tag]
-	gpgSign = true
 [gpg]
     format = "ssh"
 
 [gpg "openpgp"]
 	program = "gpg"
 
-[url "ssh://git@github.com/"]
-  insteadOf = https://github.com/
-[url "git@github.com:"]
-	insteadOf = https://github.com/
+# Needs an SSH key: run `chezmoi apply` again after creating one.
+{{ if stat (joinPath .chezmoi.homeDir ".ssh/id_ed25519.pub") -}}
+[commit]
+	gpgsign = true
+[tag]
+	gpgSign = true
 
+[url "ssh://git@github.com/"]
+	insteadOf = https://github.com/
 [url "ssh://git@gitlab.com/"]
 	insteadOf = https://gitlab.com/
-
 [url "ssh://git@bitbucket.org/"]
-  insteadOf = https://bitbucket.org/
-
+	insteadOf = https://bitbucket.org/
+{{ end }}
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f

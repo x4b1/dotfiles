@@ -18,11 +18,9 @@ export KUBECONFIG="$HOME/.kube/config"
 # Terminal config
 export WORDCHARS='*?_[]~=&;!#$%^(){}'
 
-# Disable Apple's save/restore mechanism.
-export SHELL_SESSIONS_DISABLE=1
-
 # History limits
-export HISTFILE=$HOME/.zhistory
+export HISTFILE=$XDG_STATE_HOME/zsh/history
+[[ -d ${HISTFILE:h} ]] || mkdir -p ${HISTFILE:h}
 export HISTSIZE=1000000
 export SAVEHIST=1000000
 

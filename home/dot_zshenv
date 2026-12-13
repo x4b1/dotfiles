@@ -6,3 +6,6 @@ export XDG_STATE_HOME="$HOME/.local/state"
 
 # zsh configuration.
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+
+# Disable Apple's save/restore mechanism (read by /etc/zshrc, so it must be set here).
+export SHELL_SESSIONS_DISABLE=1
