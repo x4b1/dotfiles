@@ -267,3 +267,5 @@ vscode "zengxingxin.sort-js-object-keys"
 # Work packages: local to this laptop, never committed
 work = File.expand_path("~/.config/homebrew/work.Brewfile")
 instance_eval(File.read(work)) if File.exist?(work)
+# Platform keystore credential helper for Docker
+brew "docker-credential-helper"
