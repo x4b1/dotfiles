@@ -151,6 +151,11 @@ brew "yq"
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+brew "hashicorp/tap/terraform-ls", trusted: true
+brew "ikebastuz/wiper/wiper", trusted: true
+brew "k1low/tap/tbls", trusted: true
+brew "oven-sh/bun/bun", trusted: true
+brew "valkyrie00/bbrew/bbrew", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Application uninstaller
