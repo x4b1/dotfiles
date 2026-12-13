@@ -1,5 +1,4 @@
 tap "hashicorp/tap"
-tap "ikebastuz/wiper"
 tap "k1low/tap", "https://github.com/k1LoW/homebrew-tap"
 tap "libracoder/kiri"
 tap "valkyrie00/bbrew"
@@ -81,8 +80,6 @@ brew "k9s"
 brew "kubectx"
 # Kubernetes command-line interface
 brew "kubernetes-cli"
-# Postgres C API library
-brew "libpq"
 # Clone of ls with colorful output, file type icons, and more
 brew "lsd"
 # Utility for directing compilation
@@ -95,8 +92,6 @@ brew "mole"
 brew "newrelic-cli"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@3"
-# General-purpose scripting language
-brew "php"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
 # Object-relational database system
@@ -132,13 +127,10 @@ brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
 brew "hashicorp/tap/terraform-ls", trusted: true
-brew "ikebastuz/wiper/wiper", trusted: true
 brew "k1low/tap/tbls", trusted: true
 brew "valkyrie00/bbrew/bbrew", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
-# Application uninstaller
-cask "appcleaner"
 # Chromium-based web browser with a vertical tab sidebar
 cask "ardia"
 # Open source IDE for exploring and testing APIs
@@ -147,8 +139,6 @@ cask "bruno"
 cask "chatgpt"
 # Anthropic's official Claude AI desktop app
 cask "claude"
-# App to build and share containerised applications and microservices
-cask "docker-desktop"
 # UI toolkit for building applications for mobile, web and desktop
 cask "flutter"
 # Source Code Pro patched with Nerd Fonts developer icons
@@ -167,8 +157,6 @@ cask "logitune"
 cask "notion-calendar"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-# Verify system files structure, run miscellaneous maintenance and more
-cask "onyx"
 # HTTP debugging proxy
 cask "proxyman"
 # Control your tools with a few keystrokes

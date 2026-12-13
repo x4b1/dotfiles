@@ -30,7 +30,10 @@ zmodload -a zsh/mapfile mapfile
 # Starship
 eval "$(starship init zsh)"
 
-export PATH="/opt/homebrew/opt/libpq/bin:/opt/homebrew/opt/python/libexec/bin:$PATH"
+export PATH="/opt/homebrew/opt/python/libexec/bin:$PATH"
+
+# Kiri: docker and kiri commands
+export PATH="$HOME/.kiri/bin:$PATH"
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
