@@ -23,6 +23,7 @@ Then create `~/.ssh/id_ed25519` (`ssh-keygen -t ed25519`), add it to GitHub for 
 - `home/.chezmoiscripts/` holds the macOS defaults and package scripts.
 - `files/` holds the Zed and VS Code settings. Those apps rewrite them, so `$HOME` has symlinks to these files.
 - `Brewfile` lists formulae, casks, App Store apps and VS Code extensions.
+- Work packages go in `~/.config/homebrew/work.Brewfile`, which stays out of Git. The `Brewfile` loads it if present; after editing it, run `brew bundle --file Brewfile`.
 
 ## Daily use
 
