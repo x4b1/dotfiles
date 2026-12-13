@@ -11,7 +11,9 @@ jobs:
           shellcheck home/.chezmoiscripts/*.sh
           chezmoi --source "$PWD" execute-template < home/.chezmoiscripts/run_onchange_after_10-packages.sh.tmpl | shellcheck -
       - name: Apply into an empty directory
-        run: chezmoi --source "$PWD" --destination "$RUNNER_TEMP/home" apply --exclude=scripts
+        run: |
+          mkdir "$RUNNER_TEMP/home"
+          chezmoi --source "$PWD" --destination "$RUNNER_TEMP/home" apply --exclude=scripts
       - name: Check zsh syntax
         run: |
           for f in home/dot_zshenv home/dot_config/zsh/dot_z* home/dot_config/zsh/config/*.zsh; do
