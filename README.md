@@ -13,7 +13,7 @@ git clone https://github.com/x4b1/dotfiles.git ~/dotfiles   # HTTPS: no SSH key 
 chezmoi init --source ~/dotfiles --apply
 ```
 
-`apply` writes the configs into `$HOME`, runs the macOS defaults script once, and runs `brew bundle` whenever the `Brewfile` changes.
+`apply` links the configs into `$HOME`, runs the macOS defaults script once, and runs `brew bundle` whenever the `Brewfile` changes.
 
 Then create `~/.ssh/id_ed25519` (`ssh-keygen -t ed25519`), add it to GitHub for authentication and signing, and run `chezmoi apply` again. That turns on commit signing and the HTTPS to SSH rewrite.
 
@@ -21,21 +21,26 @@ Then create `~/.ssh/id_ed25519` (`ssh-keygen -t ed25519`), add it to GitHub for 
 
 - `home/` is the chezmoi source (set by `.chezmoiroot`): `dot_config/` becomes `~/.config`, `private_Library/` becomes `~/Library`.
 - `home/.chezmoiscripts/` holds the macOS defaults and package scripts.
-- `files/` holds the Zed and VS Code settings. Those apps rewrite them, so `$HOME` has symlinks to these files.
 - `Brewfile` lists formulae, casks, App Store apps and VS Code extensions.
 - Work packages go in `~/.config/homebrew/work.Brewfile`, which stays out of Git. The `Brewfile` loads it if present; after editing it, run `brew bundle --file Brewfile`.
 
 ## Daily use
 
+Files in `$HOME` are symlinks into `home/`, so a change made in an app or in the repo is live at once and shows in `git diff`. Templates (the git config) are copies: edit them here, then `chezmoi apply`.
+
 ```sh
-chezmoi diff                        # what would change in $HOME
-chezmoi apply                       # source -> $HOME
-chezmoi re-add                      # $HOME -> source (skips templates such as the git config)
-chezmoi apply --exclude=scripts     # skip brew and defaults scripts
+chezmoi add ~/.config/app/config    # start tracking a file
+chezmoi apply                       # after adding files or editing a template
+chezmoi apply --exclude=scripts     # same, without brew and defaults scripts
+chezmoi status                      # shows links an app replaced with a real file
 brew bundle add --file Brewfile <name>   # record a package (--cask, --vscode)
 ```
 
-Everything else is a copy: edit in `~/dotfiles`, then `chezmoi apply`.
+This repo is public and app changes land in it, so read `git diff` before committing.
+
+## Manual steps
+
+After `gh auth login`, install the GitHub CLI extensions: `gh extension install dlvhdr/gh-dash` and `gh extension install seachicken/gh-poi`.
 
 ## Secrets
 
