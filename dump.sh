@@ -5,7 +5,7 @@ set -e
 BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "Saving VSCode extensions..."
-code --list-extensions > "${BASEDIR}/.config/vscode/extensions"
+code --list-extensions > "${BASEDIR}/vscode-extensions.txt"
 
 echo "Saving brew..."
 brew bundle dump --no-vscode --file="${BASEDIR}/Brewfile" --force

@@ -5,6 +5,7 @@ tap "domt4/autoupdate", "https://github.com/DomT4/homebrew-autoupdate.git"
 tap "hashicorp/tap"
 tap "ikebastuz/wiper"
 tap "k1low/tap", "https://github.com/k1LoW/homebrew-tap"
+tap "libracoder/kiri"
 tap "oven-sh/bun"
 tap "samwho/spacer"
 tap "steipete/tap", trusted: { casks: ["codexbar"] }
@@ -12,12 +13,18 @@ tap "tw93/tap"
 tap "valkyrie00/bbrew"
 # Simple, modern, secure file encryption
 brew "age"
+# Official Amazon AWS command-line interface
+brew "awscli"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # New way of working with Protocol Buffers
 brew "buf"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
+# Official command-line tool for CircleCI
+brew "circleci"
 # Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript
 brew "clang-format"
 # Cloudflare Tunnel client (formerly Argo Tunnel)
@@ -28,6 +35,8 @@ brew "cmake"
 brew "coreutils"
 # Tool for exploring each layer in a docker image
 brew "dive"
+# High performance JSON library written in ANSI C
+brew "yyjson"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 # Play, record, convert, and stream select audio and video codecs
@@ -46,6 +55,8 @@ brew "gh"
 brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
 # Render markdown on the CLI
 brew "glow"
 # GNU implementation of the famous stream editor
@@ -70,6 +81,8 @@ brew "helm"
 brew "icu4c@76"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
+# Official CLI for the IPinfo IP Address API
+brew "ipinfo-cli"
 # Feature-rich interactive Jira CLI
 brew "jira-cli"
 # Lightweight and flexible command-line JSON processor
@@ -94,6 +107,8 @@ brew "mole"
 brew "newrelic-cli"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # General-purpose scripting language
 brew "php"
 # Execute binaries from Python packages in isolated environments
@@ -104,6 +119,8 @@ brew "pkgconf"
 brew "pnpm"
 # Object-relational database system
 brew "postgresql@17", restart_service: :changed, link: true
+# Framework for managing multi-language pre-commit hooks
+brew "pre-commit"
 # Protocol buffers (Google's data interchange format)
 brew "protobuf"
 # Easily download, build, install, upgrade, and uninstall Python packages
@@ -124,18 +141,24 @@ brew "sops"
 brew "spacer"
 # Cross-shell prompt for astronauts
 brew "starship"
-# Fish-like autosuggestions for zsh
-brew "zsh-autosuggestions"
-# Syntax highlighting for zsh
-brew "zsh-syntax-highlighting"
 # Tail multiple Kubernetes pods & their containers
 brew "stern"
+# Terraform version manager inspired by rbenv
+brew "tfenv"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
+# Next-generation plugin manager for zsh
+brew "zplug"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Application uninstaller
 cask "appcleaner"
+# Chromium-based web browser with a vertical tab sidebar
+cask "ardia"
 # Open source IDE for exploring and testing APIs
 cask "bruno"
 # OpenAI's official ChatGPT desktop app
@@ -144,6 +167,9 @@ cask "chatgpt"
 cask "claude"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
+# UI toolkit for building applications for mobile, web and desktop
+cask "flutter"
+# Source Code Pro patched with Nerd Fonts developer icons
 cask "font-sauce-code-pro-nerd-font"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
@@ -153,6 +179,8 @@ cask "ghostty"
 cask "gstreamer-runtime"
 # Open-source screen recorder built with web technology
 cask "kap"
+# Container runtime compatible with the Docker CLI, Compose and buildx
+cask "libracoder/kiri/kiri", trusted: true
 # Optimise your webcam, headset, and Logi Dock for video meetings
 cask "logitune"
 # Calendar for professionals and teams
@@ -194,6 +222,7 @@ go "github.com/golangci/golangci-lint/v2/cmd/golangci-lint"
 go "github.com/pressly/goose/v3/cmd/goose"
 go "github.com/haya14busa/goplay/cmd/goplay"
 go "golang.org/x/tools/gopls"
+go "gotest.tools/gotestsum"
 go "github.com/vektra/mockery/v2"
 go "go.uber.org/mock/mockgen"
 go "google.golang.org/protobuf/cmd/protoc-gen-go"

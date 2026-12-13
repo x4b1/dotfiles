@@ -6,6 +6,9 @@ source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 # --------------------------------------
 source $ZDOTDIR/config/options.zsh
 source $ZDOTDIR/config/completions.zsh
+# oh-my-zsh git aliases (ggpush, gcam, ...), vendored from ohmyzsh/ohmyzsh
+source $ZDOTDIR/plugins/ohmyzsh-git/lib-git.zsh
+source $ZDOTDIR/plugins/ohmyzsh-git/git.plugin.zsh
 source $ZDOTDIR/config/variables.zsh
 source $ZDOTDIR/config/aliases.zsh
 source $ZDOTDIR/config/bindings.zsh

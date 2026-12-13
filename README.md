@@ -1,21 +1,34 @@
 # dotfiles
 
-macOS setup: zsh + starship, git, ghostty, zed, vscode, k9s, Homebrew.
+macOS setup: zsh + starship, git, ghostty, zed, vscode, k9s, Homebrew. Managed with [chezmoi](https://www.chezmoi.io).
 
-## Install
+## Install on a new machine
 
 ```sh
+brew install chezmoi   # or: sh -c "$(curl -fsLS get.chezmoi.io)"
 git clone ssh://git@github.com/x4b1/dotfiles.git ~/dotfiles
-cd ~/dotfiles && ./install.sh
+chezmoi init --source ~/dotfiles --apply
 ```
 
-This links the configs, runs `setup_mac.sh`, installs Homebrew and the `Brewfile`, and installs VS Code extensions.
+`apply` copies the configs into `$HOME`, runs the macOS defaults script once, and runs `brew bundle` plus the VS Code extension install whenever the `Brewfile` or `vscode-extensions.txt` change.
 
-## Update the package lists
+## Layout
+
+- `home/` is the chezmoi source (set by `.chezmoiroot`): `dot_config/` becomes `~/.config`, `dot_zshenv` becomes `~/.zshenv`, `private_Library/` becomes `~/Library`.
+- `home/.chezmoiscripts/` holds the run-once macOS defaults script and the package install script.
+- `Brewfile`, `vscode-extensions.txt` and `dump.sh` stay at the repo root, outside `home/`.
+
+## Daily use
 
 ```sh
-./dump.sh   # rewrites Brewfile and .config/vscode/extensions
+chezmoi diff                  # what would change in $HOME
+chezmoi apply                 # source -> $HOME
+chezmoi re-add               # $HOME -> source, after editing a config in place (Zed rewrites its own)
+chezmoi apply --exclude=scripts   # skip brew/defaults scripts
+./dump.sh                     # refresh Brewfile and vscode-extensions.txt
 ```
+
+Files are copies, not symlinks: edit in `~/dotfiles` and `chezmoi apply`, or edit in place and `chezmoi re-add`.
 
 ## Secrets
 
